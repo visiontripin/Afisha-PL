@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101824">
 <title>Лесное·Афиша — зимний гид по событиям Пригорода Лесное</title>
-<meta name="description" content="Зимняя афиша Пригорода Лесное: события с 30 ноября по 13 декабря 2026, карта площадок и ваши планы. Выбирайте, куда пойти с детьми, друзьями или всей семьёй.">
+<meta name="description" content="Зимняя демо-афиша Пригорода Лесное и справочник кружков и секций Мисайлово: программы для детей и взрослых, адреса, контакты и ссылки на источники.">
 <link rel="icon" href="assets/pine.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/winter.css">
@@ -42,6 +42,8 @@
  <symbol id="i-tree" viewBox="0 0 24 24"><path d="m12 2 5 7h-3l5 6h-3l4 4H4l4-4H5l5-6H7l5-7Zm0 17v3"/></symbol>
  <symbol id="i-shop" viewBox="0 0 24 24"><path d="m3 10 2-6h14l2 6M4 11v9h16v-9M3 10c1.5 2 4.5 2 6 0 1.5 2 4.5 2 6 0 1.5 2 4.5 2 6 0M9 20v-5h4v5"/></symbol>
  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="m7 3 3 5-2.3 2.2a13 13 0 0 0 6.1 6.1L16 14l5 3-1 3c-.3 1-1.1 1.3-2.1 1.1C9.9 19.6 4.4 14.1 2.9 6.1 2.7 5.1 3 4.3 4 4l3-1Z"/></symbol>
+ <symbol id="i-sport" viewBox="0 0 24 24"><path d="M2 10v4m3-7v10m3-12v14m0-7h8m0-7v14m3-12v10m3-7v4"/></symbol>
 </defs></svg>
 <a class="skip-link" href="#afisha">К списку событий</a>
 <nav id="topnav" aria-label="Основная навигация">
@@ -53,6 +55,7 @@
   <div id="navLinks">
    <button class="nav-link active" data-action="scroll" data-target="afisha" aria-current="location">Афиша</button>
    <button class="nav-link" data-action="kidsnav">Детям</button>
+   <button class="nav-link" data-action="scroll" data-target="clubs">Кружки</button>
    <button class="nav-link" data-action="scroll" data-target="map">Карта</button>
    <button class="nav-link" data-action="scroll" data-target="tariffs">Тарифы</button>
    <button class="nav-link" data-action="scroll" data-target="telegram">Telegram</button>
@@ -67,6 +70,7 @@
  <div id="mobileMenu" hidden>
   <button class="nav-link" data-action="scroll" data-target="afisha">Зимняя афиша</button>
   <button class="nav-link" data-action="kidsnav">С детьми</button>
+  <button class="nav-link" data-action="scroll" data-target="clubs">Кружки и секции</button>
   <button class="nav-link" data-action="scroll" data-target="map">Карта района</button>
   <button class="nav-link" data-action="scroll" data-target="tariffs">Тарифы и оплата</button>
   <button class="nav-link" data-action="scroll" data-target="telegram">Telegram и бот</button>
@@ -83,7 +87,7 @@
    <div class="cover-copy">
     <div class="issue-line"><span class="edition"><svg class="ic" aria-hidden="true"><use href="#i-snow"/></svg> Зимний выпуск</span><span class="issue-year">30.11 — 13.12.2026</span></div>
     <h1>Зима <em>в Лесном<span>.</span></em></h1>
-    <p class="hero-lead">Каток, мастерские и тёплые встречи — всё, что происходит рядом с домом.</p>
+    <p class="hero-lead">Каток и мастерские — в зимней демо-афише. Регулярные занятия рядом с домом — в <a href="#clubs">справочнике кружков</a>.</p>
     <div class="hero-cta">
      <button class="btn" data-action="scroll" data-target="afisha">Смотреть афишу <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
      <button class="btn btn-glass" data-action="scroll" data-target="map"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg> Карта района</button>
@@ -104,7 +108,7 @@
 <section id="afisha" class="sec" aria-labelledby="afishaTitle">
  <div class="wrap">
   <div class="feed-head">
-   <div><span class="kicker">Календарь района</span><div class="feed-title"><h2 id="afishaTitle">Афиша событий</h2><span id="afCount" class="count-pill" role="status" aria-live="polite">18 событий</span></div></div>
+   <div><span class="kicker">Календарь района · демо-выпуск</span><div class="feed-title"><h2 id="afishaTitle">Афиша событий</h2><span id="afCount" class="count-pill" role="status" aria-live="polite">18 событий</span></div></div>
    <div class="feed-tools"><span class="feed-dates"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> 30 ноября — 13 декабря</span><div class="view-switch" role="group" aria-label="Вид афиши">
     <button data-action="view" data-view="grid" aria-label="Карточки" title="Карточки" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></button><button data-action="view" data-view="list" aria-label="Список" title="Компактный список" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></button>
    </div></div>
@@ -142,13 +146,120 @@
  </div>
 </section>
 
+<section id="clubs" class="sec" aria-labelledby="clubsTitle">
+ <div class="wrap">
+  <header class="club-intro">
+   <div class="club-copy">
+    <span class="kicker">Справочник · Мисайлово</span>
+    <h2 id="clubsTitle">Кружки и секции <em>района</em></h2>
+    <p>От ритмики до робототехники: программы для детей и взрослых, контакты для записи и страницы клубов.</p>
+    <p class="club-caution">Это справочник, а не афиша на конкретные даты. Расписание на декабрь 2026, цены и свободные места уточняйте у организаторов.</p>
+   </div>
+   <div class="club-cover" aria-hidden="true"><img src="assets/art/workshop.webp" alt="" width="900" height="450" loading="lazy" decoding="async"></div>
+  </header>
+  <div id="clubTools" class="club-tools" hidden>
+   <div class="club-audiences" role="group" aria-label="Для кого подобрать кружок">
+    <button type="button" class="quick" data-club-for="all" aria-pressed="true">Все клубы</button>
+    <button type="button" class="quick" data-club-for="kids" aria-pressed="false">Детям</button>
+    <button type="button" class="quick" data-club-for="adults" aria-pressed="false">Взрослым</button>
+   </div>
+   <label class="club-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="clubQuery" type="search" placeholder="Клуб или занятие: шахматы, йога…" aria-label="Поиск по справочнику клубов" autocomplete="off"></label>
+   <span class="count-pill" id="clubCount" role="status" aria-live="polite"></span>
+  </div>
+  <div class="club-grid">
+    <article class="club-card tone-apricot" data-audience="kids adults" aria-labelledby="club-livingston">
+     <header class="club-heading"><span class="club-mark"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><div><span class="club-kind">Семейный клуб</span><h3 id="club-livingston">«Ливингстон»</h3></div></header>
+     <span class="club-age">Детям и взрослым</span>
+     <p class="club-description">«Смарт-бэби» для малышей 1–3 лет, подготовка к школе, шахматы, робототехника и арт-студия. Английский есть и для детей, и для взрослых.</p>
+     <ul class="club-facts" aria-label="Условия и контакты">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Спортивная ул., 1, подъезд 4</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span><a href="https://vk.me/club_livingston" target="_blank" rel="noopener noreferrer">Написать клубу в VK <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a></span></li>
+     </ul>
+     <div class="club-sources"><span>Источники</span>
+      <a href="https://club-livingston.orgs.biz/" target="_blank" rel="noopener noreferrer">Программы клуба <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+      <a href="https://moskva.gdeprof.ru/semeynyy-klub-livingston" target="_blank" rel="noopener noreferrer">Карточка с контактами <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+     </div>
+    </article>
+    <article class="club-card tone-ice" data-audience="kids adults" aria-labelledby="club-bars">
+     <header class="club-heading"><span class="club-mark"><svg class="ic" aria-hidden="true"><use href="#i-sport"/></svg></span><div><span class="club-kind">Спортивный комплекс</span><h3 id="club-bars">«БАРС»</h3></div></header>
+     <span class="club-age">Детям и взрослым</span>
+     <p class="club-description">В комплексе есть детские и взрослые направления: танцы, акробатика и единоборства. При записи уточните, какая группа подойдёт по возрасту и подготовке.</p>
+     <ul class="club-facts" aria-label="Условия и контакты">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Мисайлово, мкр. Пригород Лесное</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><a href="tel:+79162172854">+7 (916) 217-28-54</a></span></li>
+     </ul>
+     <div class="club-sources"><span>Источник</span>
+      <a href="https://akademia-bars.ru/training" target="_blank" rel="noopener noreferrer">Раздел тренировок СК «БАРС» <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+     </div>
+    </article>
+    <article class="club-card tone-mint" data-audience="kids adults" aria-labelledby="club-sportzal">
+     <header class="club-heading"><span class="club-mark"><svg class="ic" aria-hidden="true"><use href="#i-sport"/></svg></span><div><span class="club-kind">Фитнес-центр</span><h3 id="club-sportzal">«СпортЗал»</h3></div></header>
+     <span class="club-age">Детям и взрослым</span>
+     <p class="club-description">Акробатика (4–9 лет), хип-хоп (5–15 лет) и бокс (6–14 лет). Для взрослых — растяжка, йога в гамаках и «Здоровая спина».</p>
+     <p class="club-note">Цены в отчёте: секции от 700 ₽, разовый визит 850 ₽. Актуальный тариф уточняйте при записи.</p>
+     <ul class="club-facts" aria-label="Условия и контакты">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Пригородное шоссе, 14</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Группы: <a href="tel:+79935920308">+7 (993) 592-03-08</a></span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Зал: <a href="tel:+79269657575">+7 (926) 965-75-75</a></span></li>
+     </ul>
+     <div class="club-sources"><span>Источник</span>
+      <a href="https://uchistancevat.ru/gym/misajlovo/sportzal-236745640196" target="_blank" rel="noopener noreferrer">Каталог программ и цен <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+     </div>
+    </article>
+    <article class="club-card tone-ice" data-audience="adults" aria-labelledby="club-xfit">
+     <header class="club-heading"><span class="club-mark"><svg class="ic" aria-hidden="true"><use href="#i-sport"/></svg></span><div><span class="club-kind">Фитнес-клуб</span><h3 id="club-xfit">XFIT Point</h3></div></header>
+     <span class="club-age">Взрослым</span>
+     <p class="club-description">Тренажёрный зал, кардиозона и групповые тренировки. Спросите в клубе, какие занятия входят в абонемент. Детские группы в отчёте не описаны.</p>
+     <ul class="club-facts" aria-label="Условия и контакты">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><a href="https://yandex.ru/maps/org/xfit_point/146200437096/" target="_blank" rel="noopener noreferrer">Ул. имени Л. И. Гоман, 8 <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a></span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><a href="tel:+79775244523">+7 (977) 524-45-23</a></span></li>
+     </ul>
+     <div class="club-sources"><span>Источники</span>
+      <a href="https://www.xfit.ru/club/moskva/xfit-point-prigorod-lesnoe/" target="_blank" rel="noopener noreferrer">Страница клуба XFIT <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+      <a href="https://uchistancevat.ru/gym/misajlovo/xfit-point-146200437096" target="_blank" rel="noopener noreferrer">Контакты в каталоге <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+     </div>
+    </article>
+    <article class="club-card tone-violet" data-audience="kids adults" aria-labelledby="club-nasporte">
+     <header class="club-heading"><span class="club-mark"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div><span class="club-kind">Фитнес-студия</span><h3 id="club-nasporte">«На спорте»</h3></div></header>
+     <span class="club-age">Детям и взрослым</span>
+     <p class="club-description">Женский фитнес и растяжка. Для детей 3–5 лет в программе студии указана ритмика.</p>
+     <ul class="club-facts" aria-label="Условия и контакты">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Условия записи уточняйте у студии по ссылке ниже.</span></li>
+     </ul>
+     <div class="club-sources"><span>Источник</span>
+      <a href="https://nasporte-fitness.ru/prigorod" target="_blank" rel="noopener noreferrer">Студия в Пригороде Лесное <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+     </div>
+    </article>
+    <article class="club-card tone-apricot" data-audience="kids" aria-labelledby="club-start">
+     <header class="club-heading"><span class="club-mark"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><div><span class="club-kind">Центр гимнастики</span><h3 id="club-start">«СТАРТ»</h3></div></header>
+     <span class="club-age">Девочкам 3–12 лет</span>
+     <p class="club-description">Художественная и развивающая гимнастика. Уточните у тренера, в какой группе сейчас есть места для ребёнка нужного возраста.</p>
+     <ul class="club-facts" aria-label="Условия и контакты">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Место и время занятий уточняйте в центре.</span></li>
+     </ul>
+     <div class="club-sources"><span>Источник</span>
+      <a href="https://stupenisport.ru/start" target="_blank" rel="noopener noreferrer">Программа центра «СТАРТ» <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+     </div>
+    </article>
+  </div>
+  <div id="clubEmpty" hidden><p>Клубов по такому запросу нет. Попробуйте другое название или направление.</p><button type="button" class="btn btn-ghost btn-small" id="clubReset">Сбросить поиск и фильтр</button></div>
+  <details class="club-leads">
+   <summary>Ещё из отчёта: футбол, теннис и встречи соседей <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+   <div>
+    <p><b>Спортивные секции.</b> В отчёте упомянуты <a href="https://www.instagram.com/reel/DW6jy5cCCfG/" target="_blank" rel="noopener noreferrer">футбольная школа «Динамо» <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a> и <a href="https://npvball.narod.ru/" target="_blank" rel="noopener noreferrer">большой теннис <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>. Точные площадки и условия набора не указаны.</p>
+    <p><b>«Самолёт Поинт».</b> <a href="https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-zhk-prigorod-lesnoe-anonsirovali-programmu-dobrososedskikh-meropriyatii-na-oktyabr" target="_blank" rel="noopener noreferrer">Октябрьская программа встреч <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a> — архивный пример, не декабрьское расписание. Новые анонсы ищите в <a href="https://t.me/prigorodlesnoe_info" target="_blank" rel="noopener noreferrer">районном канале <svg class="ic" aria-hidden="true"><use href="#i-up-right"/></svg></a>.</p>
+   </div>
+  </details>
+ </div>
+</section>
+
 <section id="map" class="sec">
  <div class="wrap">
   <div class="sec-head">
    <div>
     <span class="kicker">Гид по району</span>
     <h2>Зимняя карта района</h2>
-    <p class="sec-sub">Выберите площадку, чтобы увидеть её события и адрес в Мисайлово.</p>
+    <p class="sec-sub">На карте — площадки демо-выпуска. Выберите метку, чтобы увидеть адрес и события.</p>
    </div>
    <span class="count-pill">12 площадок</span>
   </div>
@@ -401,6 +512,7 @@
    <h4>Разделы</h4>
    <div class="foot-links">
     <button data-action="scroll" data-target="afisha">📅 Афиша 30.11–13.12</button>
+    <button data-action="scroll" data-target="clubs">Кружки и секции района</button>
     <button data-action="scroll" data-target="map">🗺 Карта района</button>
     <button data-action="scroll" data-target="tariffs">💳 Тарифы и ЛесPay</button>
     <button data-action="scroll" data-target="telegram">✈️ Канал и бот</button>
@@ -986,6 +1098,28 @@ function initSnow(){
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(cover);else{visible=true;sync()}
  document.addEventListener('visibilitychange',sync);motion.addEventListener('change',sync);
 }
+// The directory is rendered as static HTML. Its optional search never changes the demo feed.
+function initClubDirectory(){
+ const root=$('#clubs'),tools=root.querySelector('#clubTools'),query=root.querySelector('#clubQuery');
+ const buttons=[...tools.querySelectorAll('[data-club-for]')];
+ const normalize=text=>text.toLowerCase().replace(/ё/g,'е').trim();
+ const records=[...root.querySelectorAll('.club-card')].map(card=>({card,audiences:card.dataset.audience.split(' '),text:normalize(card.textContent)}));
+ let audience='all';
+ function update(){
+  const words=normalize(query.value).split(/\s+/).filter(Boolean);let n=0;
+  for(const {card,audiences,text} of records){
+   const matches=(audience==='all'||audiences.includes(audience))&&words.every(word=>text.includes(word));
+   card.hidden=!matches;if(matches)n++;
+  }
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.clubFor===audience)));
+  root.querySelector('#clubCount').textContent=n+' '+plural(n,'клуб','клуба','клубов');
+  root.querySelector('#clubEmpty').hidden=n!==0;
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{audience=b.dataset.clubFor;update()}));
+ query.addEventListener('input',update);
+ root.querySelector('#clubReset').addEventListener('click',()=>{query.value='';audience='all';update();query.focus()});
+ update();tools.hidden=false;
+}
 function initNav(){
  const sections=$$('main > section'),links=$$('#navLinks [data-target]');let frame=0;
  function update(){frame=0;let current='afisha';const line=$('#topnav').offsetHeight+32;
@@ -999,7 +1133,7 @@ window.addEventListener('resize',debounce(()=>{if(popV)placePop(popV)},150));
 function init(){
  buildChips();buildStrip();buildMapDeco();buildPins();buildTicker();renderPublic();renderNav();
  try{setView(localStorage.getItem('lesnoeAfishaView'))}catch(e){setView('grid')}
- renderCalc();applyT(false);initCounters();initSnow();initNav();botGreeting();
+ renderCalc();applyT(false);initCounters();initSnow();initClubDirectory();initNav();botGreeting();
  if(location.hash.startsWith('#event-')){const id=location.hash.slice(7);if(getEv(id))openEvent(id)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
