@@ -1,0 +1,2 @@
+# Preserve the original page's CRLFs without treating them as trailing spaces.
+index.html whitespace=trailing-space,space-before-tab,cr-at-eol
