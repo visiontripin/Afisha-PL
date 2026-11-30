@@ -242,6 +242,54 @@ input::placeholder, textarea::placeholder { color: #94a3b5; opacity: 1; }
 .empty-icon { color: var(--ice); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #27374a; margin: 0 auto 10px; }
 #emptyState h3 { font-size: 21px; }#emptyState p { margin: 8px 0 16px; color: var(--mut); font-size: 14px; }
 
+/* Standalone club directory. Content and contact links work without JavaScript. */
+.hero-lead a { color: var(--ice); text-decoration: underline; text-underline-offset: 3px; }
+.club-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(180px,29%); border: 1px solid #3b4c5d; border-radius: 16px; overflow: hidden; background: #192939; }
+.club-copy { padding: clamp(20px,2.6vw,36px); }
+.club-copy p { max-width: 68ch; color: #d6e1e9; font-size: 15px; }
+.club-copy .club-caution { margin-top: 10px; font-size: 12.5px; color: var(--mut); }
+.club-cover { position: relative; min-width: 0; }
+.club-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.club-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#192939,transparent 32%); }
+.club-tools, .club-audiences, .club-heading { display: flex; gap: 8px; align-items: center; }
+.club-tools { flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.club-audiences { flex-wrap: wrap; }
+.club-search { position: relative; flex: 0 1 280px; min-width: 0; margin-left: auto; }
+.club-search > .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--mut); pointer-events: none; }
+.club-search input { width: 100%; height: 40px; padding: 0 10px 0 36px; font-size: 13px; background: transparent; }
+.club-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 17px; }
+.club-card { --tone: var(--ice); display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: 10px; padding: clamp(17px,1.5vw,24px); border-radius: 13px; border: 1px solid var(--line); background: var(--bg2); }
+.club-card.tone-mint { --tone: var(--teal); }.club-card.tone-apricot { --tone: var(--amber); }.club-card.tone-violet { --tone: var(--violet); }
+.club-heading { gap: 12px; }
+.club-mark { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 11px; color: var(--tone); background: var(--surf); }
+.club-mark .ic { width: 21px; height: 21px; }
+.club-kind, .club-sources > span { font-weight: 750; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+.club-kind { color: var(--tone); }.club-heading h3 { font-weight: 800; font-size: 21px; line-height: 1.25; letter-spacing: -.035em; }
+.club-age { color: #d6e1ed; background: #253342; border-radius: 5px; font-size: 11px; font-weight: 650; padding: 3px 8px; }
+.club-description { color: #dbe2e9; font-size: 14px; line-height: 1.6; }
+.club-note { color: var(--mut); font-size: 12px; }
+.club-facts { list-style: none; width: 100%; display: grid; gap: 5px; margin-top: auto; padding-top: 5px; }
+.club-facts li { display: flex; align-items: baseline; gap: 7px; font-size: 12.5px; color: var(--mut); }
+.club-facts li > .ic { width: 14px; height: 14px; align-self: flex-start; margin-top: 3px; }
+.club-facts a, .club-sources a, .club-leads a { color: var(--ice); text-decoration: underline; text-decoration-color: #637f96; text-underline-offset: 3px; }
+.club-facts a:hover, .club-sources a:hover, .club-leads a:hover { color: var(--ink); }
+.club-facts a .ic, .club-sources a .ic, .club-leads a .ic { display: inline-block; width: 12px; height: 12px; vertical-align: -.1em; }
+.club-sources { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; width: 100%; border-top: 1px solid var(--line); padding-top: 9px; }
+.club-sources > span { color: var(--mut); }.club-sources a { font-size: 12px; font-weight: 650; padding-block: 3px; }
+#clubEmpty { text-align: center; padding: 26px 14px; border: 1px dashed var(--line); border-radius: 12px; color: var(--mut); }
+#clubEmpty .btn { margin-top: 10px; }
+.club-leads { margin-top: 16px; padding-inline: 16px; border: 1px solid var(--line); border-radius: 11px; }
+.club-leads summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 13px; font-size: 13px; font-weight: 750; list-style: none; cursor: pointer; }
+.club-leads summary::-webkit-details-marker { display: none; }.club-leads[open] summary .ic { transform: rotate(180deg); }
+.club-leads > div { padding: 10px 0 15px; border-top: 1px solid var(--line); color: var(--mut); font-size: 13px; }.club-leads p + p { margin-top: 8px; }
+@media (max-width:980px) { .club-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) {
+  .club-intro { grid-template-columns: minmax(0,1fr); }.club-cover { display: none; }
+  .club-tools { gap: 8px; }.club-search { order: -1; flex-basis: 100%; }.club-search input { height: 44px; font-size: 16px; }.club-search input::placeholder { font-size: 13px; }
+  .club-audiences { gap: 5px; }.club-tools .count-pill { margin-left: auto; }
+  .club-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+}
+
 /* Neighbourhood map, organiser tools and dialogs */
 #map{background:var(--bg2)}
 .map-grid{display:grid;grid-template-columns:1fr 330px;gap:20px}
