@@ -436,6 +436,7 @@
   <div class="fld"><label for="ePrice">Цена, ₽ (0 — бесплатно)</label><input id="ePrice" type="number" min="0" max="100000" value="0"></div>
   <div class="fld"><label for="eAge">Возраст</label><select id="eAge"><option value="fam">Вся семья</option><option value="a03">0–3 года</option><option value="a46">4–6 лет</option><option value="a712">7–12 лет</option><option value="a1317">13–17 лет</option><option value="a18">18+</option></select></div>
   <div class="fld full"><label for="eDesc">Описание *</label><textarea id="eDesc" required maxlength="400" placeholder="Что будет, что взять с собой, сколько мест…"></textarea></div>
+  <div class="fld full"><label for="eSource">Ссылка на анонс *</label><input id="eSource" type="url" inputmode="url" required maxlength="2048" placeholder="https://…" aria-describedby="sourceHelp"><small id="sourceHelp">Публикация организатора с датой и местом события.</small></div>
   <div class="fld full"><label for="eMail">Email для связи *</label><input id="eMail" type="email" required placeholder="org@lesnoe.ru"></div>
   <div class="fld full"><button class="btn" type="submit" style="width:100%">Отправить на модерацию 🕓</button></div>
  </form>
@@ -478,25 +479,28 @@ const VEN={
  sch3:{n:'Школа №3',a:'пр. Василия Мамрова, 8',icon:'book',x:668,y:408},
  rink:{n:'Каток · двор кв. 1',a:'Пригородное ш., 3',icon:'snow',x:398,y:478}};
 const HOME={x:472,y:340};
+// The original programme is a demo dataset, not a set of verified organiser announcements.
+const DEMO_PROGRAM='https://github.com/visiontripin/Afisha-PL/blob/7026cde41306d88e026f2eb4d823245c0bcf85ca/index.html';
+const demoSource=line=>({label:'демо-программа',url:DEMO_PROGRAM+'#L'+line});
 const EV=[
- {id:'e1',t:'Мастерская новогодних фонарей',c:'kids',v:'svet',d:'2026-12-02',tm:'17:00',p:450,ag:['a46','a712'],nc:0,promo:1,feat:1,go:24,ds:'Делаем светящиеся фонарики из бумаги и гирлянд: ребёнок уносит домой готовый новогодний декор. Материалы включены, мест — 12.'},
- {id:'e2',t:'Квест «Тропа следопытов: зимний след»',c:'kids',v:'park',d:'2026-12-05',tm:'11:00',p:200,ag:['a712','a1317'],nc:0,promo:1,feat:0,go:31,ds:'Зимняя версия квеста: читаем следы на снегу, 6 станций в лесопарке, термос-чай на финише. Тёплая обувь обязательна.'},
- {id:'e3',t:'Гончарная студия «Глина и краски»',c:'edu',v:'svet',d:'2026-12-09',tm:'17:00',p:600,ag:['a712'],nc:0,promo:1,feat:0,go:11,ds:'Гончарный круг и роспись новогодней кружки. Обжиг — в течение недели, готовую работу забираете в «Светлячке».'},
- {id:'e4',t:'Вечернее катание на «Ледяной сказке»',c:'sport',v:'rink',d:'2026-12-05',tm:'18:00',p:0,ag:['fam'],nc:0,promo:1,feat:1,go:214,ds:'Сезон открыт 28 ноября! Подсветка, музыка до 21:00, прокат коньков 150 ₽. Вход на лёд свободный, шлемы для детей — бесплатно.'},
- {id:'e5',t:'Новогодний семейный концерт «Снежные песни»',c:'culture',v:'sch1',d:'2026-12-13',tm:'15:00',p:0,ag:['fam'],nc:0,promo:1,feat:0,go:126,ds:'Школьные хоры, духовой оркестр и семейный караоке-финал. Вход свободный, зал на 300 мест — приходите за 15 минут.'},
- {id:'e6',t:'Baby-time: первые мелодии',c:'kids',v:'ivush',d:'2026-12-01',tm:'10:00',p:300,ag:['a03'],nc:0,promo:0,feat:0,go:9,ds:'30 минут музыки и сенсорных игр для малышей с родителями. Ковры, мягкая зона и никакой спешки.'},
- {id:'e7',t:'Турнир по настольным играм',c:'neighbors',v:'lekt',d:'2026-11-30',tm:'18:00',p:0,ag:['a1317','a18'],nc:0,promo:0,feat:0,go:24,ds:'«Каркассон», «Имаджинариум» и быстрые филлеры. Новичкам объяснят правила, победителям — шишки и слава двора.'},
- {id:'e8',t:'Вечер мультфильмов о зиме',c:'culture',v:'gal',d:'2026-12-04',tm:'18:30',p:250,ag:['fam'],nc:0,promo:0,feat:0,go:57,ds:'«Снеговик-почтовик», «Умка» и современная короткометражка. Пледы и какао включены в билет.'},
- {id:'e9',t:'Своп гирлянд и ёлочных игрушек',c:'neighbors',v:'gost',d:'2026-12-06',tm:'12:00',p:0,ag:['fam'],nc:1,promo:0,feat:0,go:47,ds:'Приносите гирлянды и игрушки, уносите «новые». Всё невостребованное — в фонд благотворительной ярмарки.'},
- {id:'e10',t:'Ярмарка «Тёплые выходные»',c:'fair',v:'gal',d:'2026-12-05',tm:'11:00',p:0,ag:['fam'],nc:0,promo:0,feat:0,go:168,ds:'25 местных мастеров: вязаное, керамика, выпечка и безалкогольный глинтвейн. Вход свободный, работает до 17:00.'},
- {id:'e11',t:'Открытая йога в «Кедре»',c:'sport',v:'kedr',d:'2026-12-06',tm:'09:00',p:0,ag:['a18'],nc:0,promo:0,feat:0,go:15,ds:'Мягкая практика на 60 минут, коврики выдают. Приходите за 10 минут, после — травяной чай.'},
- {id:'e12',t:'Кукольный спектакль «Ёжик в тумане»',c:'culture',v:'gost',d:'2026-12-13',tm:'12:00',p:350,ag:['a46','a712','fam'],nc:0,promo:0,feat:0,go:42,ds:'Кукольная классика + разговор с кукловодом после спектакля. 45 минут без антракта, зал на 40 мест.'},
- {id:'e13',t:'Зимний кубок дворовых команд по футболу',c:'sport',v:'sport',d:'2026-12-13',tm:'14:00',p:0,ag:['a1317','a18'],nc:0,promo:0,feat:0,go:38,ds:'Мини-футбол на снегу: 6 команд, короткие таймы, болельщикам — чай из самовара. Заявки команд — в чате двора.'},
- {id:'e14',t:'Цифровая помощь 60+',c:'edu',v:'sch1',d:'2026-12-08',tm:'16:00',p:0,ag:['a18'],nc:1,promo:0,feat:0,go:16,ds:'Волонтёры настраивают Госуслуги, оплату ЖКХ и видеозвонки внукам. Приносите свой телефон и паспорт терпения.'},
- {id:'e15',t:'Лекция «Сад в Подмосковье: готовимся к сезону»',c:'edu',v:'hvoya',d:'2026-12-09',tm:'19:00',p:200,ag:['a18'],nc:0,promo:0,feat:0,go:12,ds:'Что делать зимой: стратификация семян, рассада и календарь посадок на весну. С примерами для нашего климата.'},
- {id:'e16',t:'Буккроссинг и обмен настолками',c:'neighbors',v:'gost',d:'2026-12-10',tm:'18:00',p:0,ag:['fam'],nc:1,promo:0,feat:0,go:19,ds:'Полка «прочитал сам — передай соседу». Обмен книгами и настолками, чай и разговоры о прочитанном.'},
- {id:'e17',t:'Открытый урок робототехники',c:'edu',v:'sch3',d:'2026-12-11',tm:'16:00',p:0,ag:['a712','a1317'],nc:0,promo:0,feat:0,go:21,ds:'Новая школа №3 открывает лабораторию: собираем и программируем снегоход-робот. Родители могут остаться.'},
- {id:'e18',t:'Научное шоу «Опыты у ёлки»',c:'kids',v:'sch3',d:'2026-12-12',tm:'13:00',p:700,ag:['a46','a712'],nc:0,promo:0,feat:0,go:29,ds:'Сухой лёд, снежные пушки и химия праздника. Безопасно, в защитных очках и с восторгом. Билет — на ребёнка, взрослый бесплатно.'}];
+ {id:'e1',t:'Мастерская новогодних фонарей',source:demoSource(855),c:'kids',v:'svet',d:'2026-12-02',tm:'17:00',p:450,ag:['a46','a712'],nc:0,promo:1,feat:1,go:24,ds:'Делаем светящиеся фонарики из бумаги и гирлянд: ребёнок уносит домой готовый новогодний декор. Материалы включены, мест — 12.'},
+ {id:'e2',t:'Квест «Тропа следопытов: зимний след»',source:demoSource(856),c:'kids',v:'park',d:'2026-12-05',tm:'11:00',p:200,ag:['a712','a1317'],nc:0,promo:1,feat:0,go:31,ds:'Зимняя версия квеста: читаем следы на снегу, 6 станций в лесопарке, термос-чай на финише. Тёплая обувь обязательна.'},
+ {id:'e3',t:'Гончарная студия «Глина и краски»',source:demoSource(857),c:'edu',v:'svet',d:'2026-12-09',tm:'17:00',p:600,ag:['a712'],nc:0,promo:1,feat:0,go:11,ds:'Гончарный круг и роспись новогодней кружки. Обжиг — в течение недели, готовую работу забираете в «Светлячке».'},
+ {id:'e4',t:'Вечернее катание на «Ледяной сказке»',source:demoSource(858),c:'sport',v:'rink',d:'2026-12-05',tm:'18:00',p:0,ag:['fam'],nc:0,promo:1,feat:1,go:214,ds:'Сезон открыт 28 ноября! Подсветка, музыка до 21:00, прокат коньков 150 ₽. Вход на лёд свободный, шлемы для детей — бесплатно.'},
+ {id:'e5',t:'Новогодний семейный концерт «Снежные песни»',source:demoSource(859),c:'culture',v:'sch1',d:'2026-12-13',tm:'15:00',p:0,ag:['fam'],nc:0,promo:1,feat:0,go:126,ds:'Школьные хоры, духовой оркестр и семейный караоке-финал. Вход свободный, зал на 300 мест — приходите за 15 минут.'},
+ {id:'e6',t:'Baby-time: первые мелодии',source:demoSource(860),c:'kids',v:'ivush',d:'2026-12-01',tm:'10:00',p:300,ag:['a03'],nc:0,promo:0,feat:0,go:9,ds:'30 минут музыки и сенсорных игр для малышей с родителями. Ковры, мягкая зона и никакой спешки.'},
+ {id:'e7',t:'Турнир по настольным играм',source:demoSource(861),c:'neighbors',v:'lekt',d:'2026-11-30',tm:'18:00',p:0,ag:['a1317','a18'],nc:0,promo:0,feat:0,go:24,ds:'«Каркассон», «Имаджинариум» и быстрые филлеры. Новичкам объяснят правила, победителям — шишки и слава двора.'},
+ {id:'e8',t:'Вечер мультфильмов о зиме',source:demoSource(862),c:'culture',v:'gal',d:'2026-12-04',tm:'18:30',p:250,ag:['fam'],nc:0,promo:0,feat:0,go:57,ds:'«Снеговик-почтовик», «Умка» и современная короткометражка. Пледы и какао включены в билет.'},
+ {id:'e9',t:'Своп гирлянд и ёлочных игрушек',source:demoSource(863),c:'neighbors',v:'gost',d:'2026-12-06',tm:'12:00',p:0,ag:['fam'],nc:1,promo:0,feat:0,go:47,ds:'Приносите гирлянды и игрушки, уносите «новые». Всё невостребованное — в фонд благотворительной ярмарки.'},
+ {id:'e10',t:'Ярмарка «Тёплые выходные»',source:demoSource(864),c:'fair',v:'gal',d:'2026-12-05',tm:'11:00',p:0,ag:['fam'],nc:0,promo:0,feat:0,go:168,ds:'25 местных мастеров: вязаное, керамика, выпечка и безалкогольный глинтвейн. Вход свободный, работает до 17:00.'},
+ {id:'e11',t:'Открытая йога в «Кедре»',source:demoSource(865),c:'sport',v:'kedr',d:'2026-12-06',tm:'09:00',p:0,ag:['a18'],nc:0,promo:0,feat:0,go:15,ds:'Мягкая практика на 60 минут, коврики выдают. Приходите за 10 минут, после — травяной чай.'},
+ {id:'e12',t:'Кукольный спектакль «Ёжик в тумане»',source:demoSource(866),c:'culture',v:'gost',d:'2026-12-13',tm:'12:00',p:350,ag:['a46','a712','fam'],nc:0,promo:0,feat:0,go:42,ds:'Кукольная классика + разговор с кукловодом после спектакля. 45 минут без антракта, зал на 40 мест.'},
+ {id:'e13',t:'Зимний кубок дворовых команд по футболу',source:demoSource(867),c:'sport',v:'sport',d:'2026-12-13',tm:'14:00',p:0,ag:['a1317','a18'],nc:0,promo:0,feat:0,go:38,ds:'Мини-футбол на снегу: 6 команд, короткие таймы, болельщикам — чай из самовара. Заявки команд — в чате двора.'},
+ {id:'e14',t:'Цифровая помощь 60+',source:demoSource(868),c:'edu',v:'sch1',d:'2026-12-08',tm:'16:00',p:0,ag:['a18'],nc:1,promo:0,feat:0,go:16,ds:'Волонтёры настраивают Госуслуги, оплату ЖКХ и видеозвонки внукам. Приносите свой телефон и паспорт терпения.'},
+ {id:'e15',t:'Лекция «Сад в Подмосковье: готовимся к сезону»',source:demoSource(869),c:'edu',v:'hvoya',d:'2026-12-09',tm:'19:00',p:200,ag:['a18'],nc:0,promo:0,feat:0,go:12,ds:'Что делать зимой: стратификация семян, рассада и календарь посадок на весну. С примерами для нашего климата.'},
+ {id:'e16',t:'Буккроссинг и обмен настолками',source:demoSource(870),c:'neighbors',v:'gost',d:'2026-12-10',tm:'18:00',p:0,ag:['fam'],nc:1,promo:0,feat:0,go:19,ds:'Полка «прочитал сам — передай соседу». Обмен книгами и настолками, чай и разговоры о прочитанном.'},
+ {id:'e17',t:'Открытый урок робототехники',source:demoSource(871),c:'edu',v:'sch3',d:'2026-12-11',tm:'16:00',p:0,ag:['a712','a1317'],nc:0,promo:0,feat:0,go:21,ds:'Новая школа №3 открывает лабораторию: собираем и программируем снегоход-робот. Родители могут остаться.'},
+ {id:'e18',t:'Научное шоу «Опыты у ёлки»',source:demoSource(872),c:'kids',v:'sch3',d:'2026-12-12',tm:'13:00',p:700,ag:['a46','a712'],nc:0,promo:0,feat:0,go:29,ds:'Сухой лёд, снежные пушки и химия праздника. Безопасно, в защитных очках и с восторгом. Билет — на ребёнка, взрослый бесплатно.'}];
 // Editorial picks are explicit; a search or a price filter can still narrow them.
 const WINTER=new Set(['e1','e2','e4','e5','e8','e9','e10','e13','e18']);
 const categoryArt={kids:'melodies',culture:'stage',sport:'football',edu:'workshop',fair:'market',neighbors:'tabletop'};
@@ -585,6 +589,19 @@ function artHtml(e,lazy=false){
  return `<img class="card-art" src="assets/art/${eventArt[e.id]||categoryArt[e.c]}.webp" alt="" width="900" height="450" ${lazy?'loading="lazy"':''} decoding="async">`;
 }
 function flagsHtml(e){return (e.promo?'<span class="badge promo">Продвигается</span>':'')+(e.nc?'<span class="badge nc">Доброе дело</span>':'')}
+function publicSourceUrl(value){
+ if(typeof value!=='string')return null;
+ try{
+  const u=new URL(value);
+  return (u.protocol==='https:'||u.protocol==='http:')&&!u.username&&!u.password?u.href:null;
+ }catch{return null}
+}
+function sourceHtml(e){
+ const url=publicSourceUrl(e.source?.url);
+ if(!url)return '<span class="source-missing">Источник не указан</span>';
+ const label='Источник: '+(e.source.label||'анонс организатора');
+ return `<a class="event-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label+' — '+e.t+' (в новой вкладке)')}"><span>${esc(label)}</span>${icon('up-right')}</a>`;
+}
 function cardHtml(e,i){
  const p=dParts(e.d),v=VEN[e.v],g=e.go+(go.has(e.id)?1:0),saved=fav.has(e.id);
  const tags=e.ag.map(a=>'<span class="tag">'+AGES[a]+'</span>').join('');
@@ -597,6 +614,7 @@ function cardHtml(e,i){
    <button class="card-title" data-action="open" data-id="${e.id}">${esc(e.t)}</button>
    <button class="card-venue" data-action="focusvenue" data-venue="${e.v}">${icon('pin')} ${esc(v.n)} · ${esc(v.a)}</button>
    <div class="card-tags"><span class="price-tag${e.p?'':' free'}">${price(e.p)}</span>${tags}${flagsHtml(e)}</div>
+   ${sourceHtml(e)}
    <div class="card-foot"><span class="go-count">${icon('users')} Идут: ${g}</span><button class="card-more" data-action="open" data-id="${e.id}">Подробнее ${icon('up-right')}</button></div>
   </div></article>`;
 }
@@ -649,7 +667,9 @@ function openEvent(id,keep){
   <div class="dr-row">${icon('pin')}<span><b>${esc(v.n)}</b><i>${esc(v.a)} · Пригород Лесное</i></span></div>
   <div class="dr-row">${icon('ticket')}<span><b>${price(e.p)}</b><i>${e.p?'Оплата организатору на месте':'Вход свободный'}</i></span></div>
   <div class="dr-row">${icon('users')}<span><b>Идут: ${g}</b><i>${e.ag.map(a=>AGES[a]).join(', ')}</i></span></div>
-  <p class="dr-desc">${esc(e.ds)}</p><div class="dr-actions">
+  <p class="dr-desc">${esc(e.ds)}</p>
+  ${sourceHtml(e)}
+  <div class="dr-actions">
    <button class="btn ${go.has(id)?'btn-ghost on':'btn-going'}" data-action="go" data-id="${id}" aria-pressed="${go.has(id)}">${go.has(id)?'Вы идёте':'Я пойду'}</button>
    <button class="btn btn-ghost${fav.has(id)?' on':''}" data-action="fav" data-id="${id}" aria-label="В избранное" aria-pressed="${fav.has(id)}">${icon('heart')}</button>
    <button class="btn btn-ghost" data-action="calendar" data-id="${id}" title="Скачать файл .ics">${icon('calendar')} В календарь</button>
@@ -672,7 +692,7 @@ function renderPlans(){
  h+=go.size?[...go].map(getEv).filter(Boolean).sort((a,b)=>a.d.localeCompare(b.d)).map(e=>row(e,'go')).join(''):'<p class="pl-empty">Пусто. Жмите «Я пойду» на карточке — соберём маршрут по району.</p>';
  h+='<div class="pl-sec">♡ Избранное ('+fav.size+')</div>';
  h+=fav.size?[...fav].map(getEv).filter(Boolean).map(e=>row(e,'fav')).join(''):'<p class="pl-empty">Сердечки появятся здесь.</p>';
- if(S.mine.length){h+='<div class="pl-sec">🕓 Мои заявки ('+S.mine.length+')</div>'+S.mine.map(m=>'<div class="pl-row"><span class="badge mod">на модерации</span><span class="pl-txt"><b>'+esc(m.t)+'</b><i>'+esc(m.d)+' '+esc(m.tm)+' · '+esc(VEN[m.v]?VEN[m.v].n:m.v)+'</i></span></div>').join('')}
+ if(S.mine.length){h+='<div class="pl-sec">🕓 Мои заявки ('+S.mine.length+')</div>'+S.mine.map(m=>'<div class="pl-row"><span class="badge mod">на модерации</span><span class="pl-txt"><b>'+esc(m.t)+'</b><i>'+esc(m.d)+' '+esc(m.tm)+' · '+esc(VEN[m.v]?VEN[m.v].n:m.v)+'</i>'+sourceHtml(m)+'</span></div>').join('')}
  h+='<div class="pl-actions"><button class="btn btn-ghost" data-action="copyplan">📋 Скопировать план</button><button class="btn" data-action="plantobot">🤖 Отправить боту</button></div>';
  $('#plansBody').innerHTML=h}
 
@@ -911,15 +931,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');
 document.addEventListener('submit',e=>{const f=e.target;e.preventDefault();
  if(f.id==='payCardForm')submitCard();
  else if(f.id==='chatForm'){const inp=$('#chatInput'),txt=inp.value.trim();if(!txt)return;inp.value='';pushMsg('user',esc(txt));botText(txt)}
- else if(f.id==='evForm'){if(!f.reportValidity())return;
-  S.mine.unshift({t:$('#eTitle').value.trim(),v:$('#eVenue').value,c:$('#eCat').value,d:$('#eDate').value,tm:$('#eTime').value,p:Number($('#ePrice').value)||0,ag:[$('#eAge').value],ds:$('#eDesc').value.trim()});
+ else if(f.id==='evForm'){
+  const field=$('#eSource'),url=publicSourceUrl(field.value);
+  field.setCustomValidity(field.value&&!url?'Укажите HTTP(S)-ссылку на анонс без логина и пароля.':'');
+  if(!f.reportValidity())return;
+  S.mine.unshift({t:$('#eTitle').value.trim(),v:$('#eVenue').value,c:$('#eCat').value,d:$('#eDate').value,tm:$('#eTime').value,p:Number($('#ePrice').value)||0,ag:[$('#eAge').value],ds:$('#eDesc').value.trim(),source:{label:'анонс организатора',url}});
   save();closeOv();f.reset();$('#eDate').value='2026-12-05';$('#eTime').value='12:00';
   toast('Заявка отправлена редактору — модерация до 24 ч 🕓',{icon:'✅'});renderPlans();openOv($('#ovPlans'))}
  else if(f.id==='subForm'){const v=$('#subEmail').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('#subEmail').classList.remove('shake');void $('#subEmail').offsetWidth;$('#subEmail').classList.add('shake');toast('Проверьте адрес почты',{warn:true,icon:'✉️'});return}
   f.hidden=true;$('#subDone').hidden=false;toast('Подписка оформлена — дайджест в пятницу!',{icon:'💌'})}});
 document.addEventListener('input',e=>{const t=e.target;
- if(t.id==='pNum')t.value=t.value.replace(/\D/g,'').slice(0,16).replace(/(\d{4})(?=\d)/g,'$1 ');
+ if(t.id==='eSource')t.setCustomValidity('');
+ else if(t.id==='pNum')t.value=t.value.replace(/\D/g,'').slice(0,16).replace(/(\d{4})(?=\d)/g,'$1 ');
  else if(t.id==='pExp'){let v=t.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);t.value=v}
  else if(t.id==='pCvc')t.value=t.value.replace(/\D/g,'').slice(0,3)});
 document.addEventListener('change',e=>{const t=e.target;

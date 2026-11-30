@@ -219,6 +219,12 @@ input::placeholder, textarea::placeholder { color: #94a3b5; opacity: 1; }
 .card-title:hover, .card-more:hover { color: var(--amber); }
 .card-venue { align-self: flex-start; text-align: left; color: var(--mut); font-size: 12px; }
 .card-venue:hover { color: var(--ice); }
+.event-source { display: flex; width: fit-content; max-width: 100%; min-height: 24px; align-items: center; gap: 4px; color: var(--ice); font-size: 12px; font-weight: 650; overflow-wrap: anywhere; }
+.event-source span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #637f96; }
+.event-source:hover { color: var(--ink); text-decoration: none; }.event-source:hover span { text-decoration-color: currentColor; }
+.event-source .ic { width: 13px; height: 13px; }
+.source-missing, #sourceHelp { color: var(--mut); font-size: 12px; }
+.pl-row .source-missing { display: block; }
 .card-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .tag, .price-tag { display: inline-flex; padding: 3px 7px; font-size: 10.5px; line-height: 1.4; font-weight: 650; border-radius: 5px; color: #c3cfdb; background: #253242; }
 .price-tag { color: #ffceaa; background: #46362e; }.price-tag.free { color: #b2e1cb; background: #233c36; }
@@ -228,6 +234,7 @@ input::placeholder, textarea::placeholder { color: #94a3b5; opacity: 1; }
 .list-view .card { flex-direction: row; min-height: 106px; }
 .list-view .card-media { align-self: stretch; width: 145px; flex: none; aspect-ratio: auto; }
 .list-view .card-body { display: grid; grid-template-columns: minmax(0,1fr) auto; align-content: center; gap: 4px 18px; padding: 12px 18px; }
+.list-view .event-source { grid-column: 2; grid-row: 1; justify-self: end; }
 .list-view .card-meta { justify-content: flex-start; }.list-view .card-title, .list-view .card-venue, .list-view .card-meta { grid-column: 1; }
 .list-view .card-tags, .list-view .card-foot { grid-column: 2; justify-content: flex-end; }.list-view .card-tags { grid-row: 2; }.list-view .card-foot { grid-row: 3; border: 0; padding: 0; }
 .list-view .card-flags { left: 7px; bottom: 6px; }.list-view .ticket-date { top: 7px; left: 7px; }.list-view .heart { top: 7px; right: 7px; }
